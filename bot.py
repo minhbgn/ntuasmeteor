@@ -2,7 +2,7 @@ import telebot
 from flask import Flask, request, send_from_directory, jsonify
 import os, json
 
-TOKEN = "YOUR_TELEGRAM_BOT_TOKEN"  # replace with your bot token
+TOKEN = "7790029630:AAGvRsq07lJdXBhmHqvv4dF7it0zBaa5ntM"  # replace with your bot token
 bot = telebot.TeleBot(TOKEN)
 app = Flask(__name__)
 
@@ -30,7 +30,7 @@ def send_game(message):
 @bot.callback_query_handler(func=lambda call: True)
 def callback_query(call):
     # Open game when user clicks
-    bot.answer_callback_query(call.id, url="https://YOUR_RENDER_URL.onrender.com/game.html")
+    bot.answer_callback_query(call.id, url="https://ntuasmeteor.onrender.com/game.html")
 
 @app.route("/score", methods=["POST"])
 def save_score():
